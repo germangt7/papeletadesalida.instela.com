@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Papeleta de Autorización de Salida</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .header img {
+      height: 80px;
+    }
+    .main-title {
+      flex: 1;
+      text-align: center;
+    }
+    .main-title h1 {
+      font-size: 26px;
+      margin: 0;
+    }
+    .main-title h2 {
+      font-size: 16px;
+      margin: 0;
+      color: #555;
+    }
+    .doc-number {
+      font-weight: bold;
+    }
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .datetime {
+      font-size: 26px;
+      font-weight: bold;
+    }
+    .info input[type="text"], .info input[type="time"] {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    .checkbox-group {
+      margin: 10px 0;
+    }
+    .checkbox-group label {
+      margin-right: 20px;
+    }
+    .buttons button {
+      padding: 10px 20px;
+      margin-right: 10px;
+      border: none;
+      background: #0066cc;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .buttons button:hover {
+      background: #004999;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+    table th, table td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    table th {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="logo.png" alt="Logo Instituto Enrique López Albújar">
+      <div class="main-title">
+        <h1>📄 PAPELETA DE AUTORIZACIÓN DE SALIDA</h1>
+        <h2>Instituto de Educación Superior Tecnológico Público "Enrique López Albújar"</h2>
+      </div>
+      <div class="doc-number">N.º: 00000030</div>
+    </div>
+
+    <div class="sub-header">
+      <div class="datetime" id="fechaActual">📅 Fecha: --/--/----</div>
+      <div class="datetime" id="horaActual">⏰ Hora Actual: --:--:--</div>
+    </div>
+
+    <div class="info">
+      <label>Apellidos y Nombres:</label>
+      <input type="text" value="Velazco Vázquez Juan Carlos Manuel" readonly>
+
+      <label>DNI:</label>
+      <input type="text" value="23145245" readonly>
+
+      <label>Hora de Salida:</label>
+      <input type="time" value="09:30">
+
+      <label>Hora de Retorno:</label>
+      <input type="time" value="11:30">
+    </div>
+
+    <div class="checkbox-group">
+      <label><input type="radio" name="retorno" checked> Retorno</label>
+      <label><input type="radio" name="retorno"> No Retorno</label>
+    </div>
+
+    <div class="checkbox-group">
+      <label><input type="checkbox"> Comisión</label>
+      <label><input type="checkbox"> Salud</label>
+      <label><input type="checkbox"> Personal</label>
+      <label><input type="checkbox"> Tardanza</label>
+    </div>
+
+    <label>Fundamento de Salida:</label>
+    <input type="text" placeholder="Motivo detallado...">
+
+    <div class="buttons">
+      <button>Nuevo</button>
+      <button>Editar</button>
+      <button>Cancelar</button>
+      <button>Eliminar</button>
+    </div>
+
+    <h3>Historial del Usuario:</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Hora Salida</th>
+          <th>Hora Retorno</th>
+          <th>Motivo</th>
+          <th>Retorno</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>31/07/2025</td>
+          <td>9:30 AM</td>
+          <td>11:30 AM</td>
+          <td>Comisión</td>
+          <td>Sí</td>
+          <td>Finalizado</td>
+        </tr>
+        <tr>
+          <td>25/07/2025</td>
+          <td>8:15 AM</td>
+          <td>10:00 AM</td>
+          <td>Personal</td>
+          <td>Sí</td>
+          <td>Observación</td>
+        </tr>
+        <tr>
+          <td>22/07/2025</td>
+          <td>11:00 AM</td>
+          <td>--</td>
+          <td>Salud</td>
+          <td>No</td>
+          <td>Finalizado</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function actualizarFechaHora() {
+      const now = new Date();
+      const fecha = now.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const hora = now.toLocaleTimeString('es-PE', { hour12: false });
+      document.getElementById('fechaActual').textContent = `📅 Fecha: ${fecha}`;
+      document.getElementById('horaActual').textContent = `⏰ Hora Actual: ${hora}`;
+    }
+    actualizarFechaHora();
+    setInterval(actualizarFechaHora, 1000);
+  </script>
+</body>
+</html>
